@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Find Your Symbol ✨</title>
+<style>
+  body{font-family:'Segoe UI',Arial; background:#F3F4F8; text-align:center; padding:20px;}
+  .card{background:white; max-width:550px; margin:20px auto; padding:28px; border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,0.1);}
+  h1{color:#1A1E2E;} .big{font-size:70px; margin:10px 0;}
+  button{display:block; width:100%; padding:14px; margin:10px 0; border-radius:14px; border:1px solid #E8EAF2; background:#F7F7FB; font-size:15px; cursor:pointer; text-align:left;}
+  button:hover{background:#EEF0FA;}
+  .next{background:#6366F1 !important; color:white !important; font-weight:700; text-align:center;}
+  .restart{background:#1A1E2E !important; color:white !important; font-weight:700; text-align:center;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>✨ Find Your Symbol</h1>
+  <p id="subtitle">Answer how you feel. We will find your symbol.</p>
+  <div id="game">
+    <h2 id="question">Loading...</h2>
+    <div id="options"></div>
+  </div>
+  <div id="result" style="display:none;">
+    <div class="big" id="symbolEmoji">🌙</div>
+    <h2 id="symbolName">Your Symbol is Moon</h2>
+    <p id="symbolDesc" style="color:#555; line-height:1.6; font-size:15px;"></p>
+    <p id="symbolPower" style="background:#EEF0FA; padding:12px; border-radius:12px; font-weight:600;"></p>
+  </div>
+  <button id="nextBtn" class="next" style="display:none;" onclick="nextQ()">Next →</button>
+  <button id="restartBtn" class="restart" style="display:none;" onclick="restartGame()">🔄 Find Again</button>
+</div>
+
+<script>
+let qIndex = 0;
+let scores = { moon:0, sun:0, wave:0, star:0, fire:0 };
+
+const questions = [
+  { q: "1. How do you feel right now?", opts: [
+    { t: "Calm and peaceful 😌", s: "moon" },
+    { t: "Full of energy and happy 😄", s: "sun" },
+    { t: "Emotional and sensitive 🥺", s: "wave" },
+    { t: "Want to create something new 💡", s: "star" },
+    { t: "Brave and ready to fight 🔥", s: "fire" }
+  ]},
+  { q: "2. What would you do on a free day?", opts: [
+    { t: "Sit alone, think, listen to music 🎧", s: "moon" },
+    { t: "Go out with friends, enjoy ☀️", s: "sun" },
+    { t: "Write, draw, feel deeply ✍️", s: "wave" },
+    { t: "Try a new idea, build something ✨", s: "star" },
+    { t: "Take a risk, do something bold 💪", s: "fire" }
+  ]},
+  { q: "3. What do people say about you?", opts: [
+    { t: "You are calm and deep", s: "moon" },
+    { t: "You bring happiness", s: "sun" },
+    { t: "You understand feelings", s: "wave" },
+    { t: "You are full of ideas", s: "star" },
+    { t: "You are strong and brave", s: "fire" }
+  ]}
+];
+
+const symbols = {
+  moon: { emoji: "🌙", name: "Moon", desc: "You are calm, deep and you think a lot. You like peace and quiet. You understand people without them saying anything.", power: "Your Power: Peace & Deep Thinking" },
+  sun: { emoji: "☀️", name: "Sun", desc: "You are full of energy and happiness. People feel happy around you. You are a natural leader and you light up the room.", power: "Your Power: Energy & Happiness" },
+  wave: { emoji: "🌊", name: "Wave", desc: "You are emotional, sensitive and very creative. You feel things deeply. Your heart is your biggest strength.", power: "Your Power: Emotions & Creativity" },
+  star: { emoji: "✨", name: "Star", desc: "You are a dreamer and a creator. You always want to try something new. You don't like to stay in one box — you create new worlds!", power: "Your Power: Ideas & Creation" },
+  fire: { emoji: "🔥", name: "Fire", desc: "You are brave, strong and passionate. You don't fear challenges. When you decide something, you do it with full heart.", power: "Your Power: Courage & Passion" }
+};
+
+function showQ(){
+  const d = questions[qIndex];
+  document.getElementById('question').innerText = d.q;
+  let html = "";
+  d.opts.forEach((o,i)=>{ html += `<button onclick="choose('${o.s}')">${o.t}</button>`; });
+  document.getElementById('options').innerHTML = html;
+  document.getElementById('nextBtn').style.display = "none";
+}
+function choose(s){
+  scores[s]++;
+  document.getElementById('nextBtn').style.display = "block";
+  document.getElementById('options').innerHTML = "<p style='color:#6366F1; font-weight:700;'>Selected! Click Next →</p>";
+}
+function nextQ(){
+  qIndex++;
+  if(qIndex >= questions.length){
+    showResult();
+    return;
+  }
+  showQ();
+}
+function showResult(){
+  let best = "moon"; let max = 0;
+  for(let k in scores){ if(scores[k] > max){ max = scores[k]; best = k; } }
+  const s = symbols[best];
+  document.getElementById('game').style.display = "none";
+  document.getElementById('subtitle').style.display = "none";
+  document.getElementById('result').style.display = "block";
+  document.getElementById('symbolEmoji').innerText = s.emoji;
+  document.getElementById('symbolName').innerText = "Your Symbol is " + s.name;
+  document.getElementById('symbolDesc').innerText = s.desc;
+  document.getElementById('symbolPower').innerText = s.power;
+  document.getElementById('nextBtn').style.display = "none";
+  document.getElementById('restartBtn').style.display = "block";
+}
+function restartGame(){
+  qIndex = 0; scores = { moon:0, sun:0, wave:0, star:0, fire:0 };
+  document.getElementById('game').style.display = "block";
+  document.getElementById('subtitle').style.display = "block";
+  document.getElementById('result').style.display = "none";
+  document.getElementById('restartBtn').style.display = "none";
+  showQ();
+}
+showQ();
+</script>
+</body>
+</html>
